@@ -11,15 +11,24 @@ services:
     environment:
       - DOCKER_API_VERSION=1.44
     command:
+      # Dashboard
       - "--api.dashboard=true"
+
+      # Logs
       - "--log.level=INFO"
+
+      # Provider Docker
       - "--providers.docker=true"
       - "--providers.docker.exposedbydefault=false"
       - "--providers.docker.network=proxy"
+
+      # Entrypoints + redirection HTTP -> HTTPS
       - "--entrypoints.web.address=:80"
       - "--entrypoints.web.http.redirections.entrypoint.to=websecure"
       - "--entrypoints.web.http.redirections.entrypoint.scheme=https"
       - "--entrypoints.websecure.address=:443"
+
+      # Let's Encrypt (challenge HTTP)
       - "--certificatesresolvers.letsencrypt.acme.email=jaquebertine@gmail.com"
       - "--certificatesresolvers.letsencrypt.acme.storage=/acme.json"
       - "--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web"
@@ -31,11 +40,15 @@ services:
       - proxy
     labels:
       - "traefik.enable=true"
+
+      # Router du dashboard
       - "traefik.http.routers.dashboard.rule=Host(`reverseproxy.lotus-holidays.com`)"
       - "traefik.http.routers.dashboard.entrypoints=websecure"
       - "traefik.http.routers.dashboard.tls.certresolver=letsencrypt"
       - "traefik.http.routers.dashboard.service=api@internal"
       - "traefik.http.routers.dashboard.middlewares=dashboard-auth"
+
+      # Authentification basique (fichier dans ~)
       - "traefik.http.middlewares.dashboard-auth.basicauth.usersfile=/users.htpasswd"
 
 networks:
