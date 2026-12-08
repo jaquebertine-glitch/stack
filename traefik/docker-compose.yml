@@ -40,7 +40,7 @@ services:
       - "traefik.enable=true"
 
       # Router du dashboard
-      - "traefik.http.routers.dashboard.rule=Host(`reverseproxy.lotus-holidays.mu`)"
+      - "traefik.http.routers.dashboard.rule=Host(`reverseproxy.lotus-holidays.com`)"
       - "traefik.http.routers.dashboard.entrypoints=websecure"
       - "traefik.http.routers.dashboard.tls.certresolver=letsencrypt"
       - "traefik.http.routers.dashboard.service=api@internal"
