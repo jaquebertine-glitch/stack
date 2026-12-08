@@ -27,13 +27,13 @@ services:
       - "--entrypoints.websecure.address=:443"
 
       # Let's Encrypt (challenge HTTP)
-      - "--certificatesresolvers.letsencrypt.acme.email=ton-email@exemple.com"
+      - "--certificatesresolvers.letsencrypt.acme.email=jaquebertine@gmail.com"
       - "--certificatesresolvers.letsencrypt.acme.storage=/acme.json"
       - "--certificatesresolvers.letsencrypt.acme.httpchallenge.entrypoint=web"
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - ./acme.json:/acme.json
-      - ./users.htpasswd:/users.htpasswd:ro
+      - ../../users.htpasswd:/users.htpasswd:ro
     networks:
       - proxy
     labels:
@@ -46,7 +46,7 @@ services:
       - "traefik.http.routers.dashboard.service=api@internal"
       - "traefik.http.routers.dashboard.middlewares=dashboard-auth"
 
-      # Authentification basique (fichier users.htpasswd)
+      # Authentification basique (fichier dans ~)
       - "traefik.http.middlewares.dashboard-auth.basicauth.usersfile=/users.htpasswd"
 
 networks:
